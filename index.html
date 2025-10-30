@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kick-Off Meeting - Dikelolain Creative Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: #1a1a1a;
+            padding: 0;
+            display: flex;
+            border-bottom: 2px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #888;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 193, 7, 0.1);
+            color: #FFC107;
+        }
+
+        .nav-tab.active {
+            color: #FFC107;
+            border-bottom-color: #FFC107;
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        /* Presentation Container */
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Styles */
+        .slide {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 60px;
+            margin-bottom: 40px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #222;
+        }
+
+        .slide.cover {
+            background: #0a0a0a;
+            border: 2px solid #FFC107;
+            text-align: center;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #FFC107;
+            font-weight: 700;
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .slide-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 15px 0;
+            color: #ccc;
+        }
+
+        li strong {
+            color: #FFC107;
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Card */
+        .card {
+            background: #0a0a0a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #FFC107;
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #FFC107;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: bold;
+            color: #FFC107;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #FFC107;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: #FFC107;
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            color: #FFC107;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h4 {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Progress Bar */
+        .progress-item {
+            margin: 25px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-bg {
+            background: #222;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: #FFC107;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #FFC107;
+            color: #0a0a0a;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FFC107;
+            color: #FFC107;
+        }
+
+        .btn-outline:hover {
+            background: #FFC107;
+            color: #0a0a0a;
+        }
+
+        /* Slide Navigation */
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .slide-counter {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #FFC107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .highlight-box p {
+            color: #FFC107;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                overflow-x: auto;
+            }
+
+            .slide {
+                padding: 40px 20px;
+                min-height: auto;
+            }
+
+            .slide-title {
+                font-size: 32px;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('rapat-1')">
+            📅 Rapat Hari Ini (30 Okt 2025)
+        </button>
+        <button class="nav-tab" onclick="switchTab('rapat-2')">
+            📋 Rapat Berikutnya
+        </button>
+    </div>
+
+    <!-- Presentation Container -->
+    <div class="presentation-container">
+        
+        <!-- Tab 1: Rapat Hari Ini -->
+        <div id="rapat-1" class="tab-content active">
+            
+            <!-- Slide 1: Cover -->
+            <div class="slide cover">
+                <h1 class="slide-title">Kick-Off Meeting</h1>
+                <h2 class="slide-subtitle">Dikelolain Creative Agency</h2>
+                <p style="font-size: 20px; margin: 30px 0;">Company Profile Website Development</p>
+                <p style="color: #888; font-size: 18px;">Kamis, 30 Oktober 2025</p>
+                <div style="margin-top: 40px;">
+                    <span style="color: #FFC107; font-size: 16px;">Presented by: Tim Pengembang</span>
+                </div>
+            </div>
+
+            <!-- Slide 2: Agenda -->
+            <div class="slide">
+                <h2 class="slide-title">Agenda Rapat</h2>
+                <div class="slide-content">
+                    <ol style="font-size: 20px;">
+                        <li><strong>Opening</strong> & Perkenalan Tim</li>
+                        <li><strong>Tentang Dikelolain</strong> Creative Agency</li>
+                        <li><strong>Project Objective</strong> & Scope</li>
+                        <li><strong>Kebutuhan</strong> dari Client</li>
+                        <li><strong>Progress Update</strong> Saat Ini</li>
+                        <li><strong>Challenges</strong> & Kendala</li>
+                        <li><strong>Diskusi Solusi</strong> & Approach</li>
+                        <li><strong>Timeline</strong> & Milestones</li>
+                        <li><strong>Next Steps</strong> & Action Items</li>
+                        <li><strong>Q&A</strong> Session</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Slide 3: Perkenalan Tim -->
+            <div class="slide">
+                <h2 class="slide-title">Perkenalan Tim</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>👨‍💻 Tim Developer</h3>
+                        <ul>
+                            <li><strong>Pak Adzanil</strong> - Ketua Tim Abdimas</li>
+                            <li><strong>Bu Aris</strong> - Anggota Tim Abdimas</li>
+                            <li><strong>Pak Rizqi</strong> - Anggota Tim Abdimas</li>
+                            <li><strong>Bu Anisa</strong> - Anggota Tim Abdimas</li>
+                            <li><strong>Yeny </strong> - Anggota Tim Abdimas</li>
+                            <li><strong>Aldi </strong>  - Anggota Tim Abdimas</li>
+                            <li><strong>Jovansa</strong> - Anggota Tim Abdimas</li>
+                            <li><strong>Naufal</strong> - Anggota Tim Abdimas </li>
+                        </ul>
+                        <p style="margin-top: 20px; color: #FFC107;"><strong>Responsibilities:</strong></p>
+                        <p>Website development, technical implementation, system design, testing & deployment</p>
+                    </div>
+                    <div class="card">
+                        <h3>🎨 Tim Dikelolain</h3>
+                        <ul>
+                            <li><strong>Pak Furkoni</strong> - Creative Directory</li>
+                            <li><strong>Adji</strong> - Digital Marketing</li>
+                            <li><strong>Munir</strong> - Graphic Designer</li>
+                            <li><strong>Egar</strong> - Graphic Designer</li>
+                            <li><strong>Anin</strong> - Graphic Designer</li>
+                            <li><strong>Hasan</strong> - Graphic Designer</li>
+                            <li><strong>Izza.</strong> - CRM</li>
+                            <li><strong>Hima</strong> - Content Creator</li>
+                            <li><strong>Shafa</strong> - Sicial Media Admin</li>
+                            <li><strong>Irfan</strong> - Video Editor</li>
+
+                        </ul>
+                        <p style="margin-top: 20px; color: #FFC107;"><strong>Responsibilities:</strong></p>
+                        <p>Content provision, design feedback, business requirements, user acceptance testing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Tentang Dikelolain -->
+            <div class="slide">
+                <h2 class="slide-title">Tentang Dikelolain Creative Agency</h2>
+                <div class="highlight-box">
+                        <p>Jasa Kelola Sosmed Bisnis dan UMKM & UKM</p>
+                    </div>
+                <div class="slide-content">
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">1,300+</div>
+                            <div class="stat-label">Klien Dipercaya</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">7,000+</div>
+                            <div class="stat-label">Konten Diproduksi</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">80+</div>
+                            <div class="stat-label">Kota Dijangkau</div>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <p><strong>Visi:</strong> Bantu 1.500+ UMKM, UKM, Perusahaan di Nusantara bertumbuh</p>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: #FFC107; margin-bottom: 20px;">Layanan Utama:</h3>
+                        <ul>
+                            <li>Konten Video & Foto untuk Instagram & TikTok</li>
+                            <li>Desain Grafis (Feed, Reels, Story)</li>
+                            <li>Strategi Konten & Social Media Management</li>
+                            <li>Ads kreatif untuk Meta (Instagram & FB Ads)</li>
+                            <li>Paket manajemen konten full (1 bulan ke depan ready!)</li>
+                            <a class="text-white" href="https://www.instagram.com/dikelolain/"><li>instagram : @dikelolain</li></a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Project Objective -->
+            <div class="slide">
+                <h2 class="slide-title">Project Objective & Scope</h2>
+                <div class="slide-content">
+                    <div class="highlight-box">
+                        <p><strong>Tujuan Utama:</strong> Membangun Company Profile Website yang modern, interaktif, dan mudah dikelola untuk Dikelolain Creative Agency</p>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: #FFC107; margin-bottom: 20px;">Key Features:</h3>
+                        <div class="grid-2">
+                            <div class="card">
+                                <h3>🎨 Frontend Features</h3>
+                                <ul style="font-size: 14px;">
+                                    <li>Hero Section dengan animation</li>
+                                    <li>Services showcase</li>
+                                    <li>Portfolio gallery</li>
+                                    <li>Team profiles</li>
+                                    <li>Testimonials</li>
+                                    <li>Pricing plans</li>
+                                    <li>Blog/Insights section</li>
+                                    <li>Contact form</li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>⚙️ Backend Features</h3>
+                                <ul style="font-size: 14px;">
+                                    <li>Admin Panel dengan Login</li>
+                                    <li>Content Management System</li>
+                                    <li>Portfolio CRUD</li>
+                                    <li>Services Management</li>
+                                    <li>Team Management</li>
+                                    <li>Order tracking dari form</li>
+                                    <li>Settings & Configuration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Kebutuhan Client -->
+            <div class="slide">
+                <h2 class="slide-title">Kebutuhan dari Client</h2>
+                <div class="slide-content">
+                    <h3 style="color: #FFC107; margin-bottom: 20px;">Yang Perlu Didiskusikan:</h3>
+                    
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h3>📝 Content Requirements</h3>
+                        <ul>
+                            <li>Portfolio mana yang akan di-showcase? (berapa project?)</li>
+                            <li>Deskripsi layanan lengkap untuk tiap service</li>
+                            <li>Foto team members + bio singkat</li>
+                            <li>Testimonials dari klien (min. 3-5)</li>
+                            <li>Artikel blog (jika ada)</li>
+                            <li>Company info: alamat, kontak, social media links</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎨 Design Preferences</h3>
+                        <ul>
+                            <li>Warna brand: Hitam (#0a0a0a) + Kuning (#FFC107) ✅</li>
+                            <li>Logo format: PNG/SVG dengan background transparan</li>
+                            <li>Style preference: Modern, minimalist, bold</li>
+                            <li>Referensi website yang disukai (jika ada)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Progress Update -->
+            <div class="slide">
+                <h2 class="slide-title">Progress Update</h2>
+                <div class="slide-content">
+                    <h3 style="color: #FFC107; margin-bottom: 30px;">✅ Yang Sudah Selesai:</h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Frontend Development</span>
+                            <span style="color: #FFC107;">50%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Backend Structure</span>
+                            <span style="color: #FFC107;">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Content Integration</span>
+                            <span style="color: #FFC107;">30%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <div class="grid-2">
+                            <div>
+                                <h4 style="color: #FFC107; margin-bottom: 15px;">✅ Completed:</h4>
+                                <ul>
+                                    <li>Landing page full design</li>
+                                    <li>All sections (Hero, Services, Portfolio, Team, dll)</li>
+                                    <li>Custom cursor & animations</li>
+                                    <li>Pricing page dengan form</li>
+                                    <li>Admin login system</li>
+                                    <li>Admin dashboard layout</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: #FFC107; margin-bottom: 15px;">🚧 In Progress:</h4>
+                                <ul>
+                                    <li>Database schema & migrations</li>
+                                    <li>Portfolio CRUD functionality</li>
+                                    <li>Virtual CMS implementation</li>
+                                    <li>Content management features</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Challenges -->
+            <div class="slide">
+                <h2 class="slide-title">Challenges & Kendala</h2>
+                <div class="slide-content">
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>⚠️ Technical Challenges</h3>
+                            <ul>
+                                <li>Image optimization untuk loading speed</li>
+                                <li>Database structure untuk dynamic content</li>
+                                <li>File upload handling (image size, format)</li>
+                                <li>Mereka pake Rovex Theme, Tapi belum bisa belu karena harus pake CC</li>
+                                <li><a href="https://preview.themeforest.net/item/rovex-design-agency-html-template/full_screen_preview/56141013"></a>Link Rovex Theme</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>📝 Content Challenges</h3>
+                            <ul>
+                                <li>Menunggu content dari Dikelolain</li>
+                                <li>Kualitas & format gambar portfolio</li>
+                                <li>Copywriting untuk beberapa section</li>
+                                <li>Testimonials collection</li>
+                                <li>Brand guidelines & assets</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <p><strong>⏰ Timeline Concern:</strong> Perlu content lengkap minggu depan agar development bisa maksimal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Diskusi Solusi -->
+            <div class="slide">
+                <h2 class="slide-title">Diskusi Solusi & Approach</h2>
+                <div class="slide-content">
+                    <h3 style="color: #FFC107; margin-bottom: 20px;">💡 Konsep: Virtual CMS</h3>
+                    <div class="highlight-box">
+                        <p>Admin panel yang memungkinkan editing content <strong>langsung pada preview website</strong> (bukan tabel tradisional)</p>
+                    </div>
+
+                    <div class="grid-3" style="margin-top: 30px;">
+                        <div class="card">
+                            <h3>👁️ Visual</h3>
+                            <p>Admin melihat tampilan yang sama dengan user, bukan tabel data</p>
+                        </div>
+                        <div class="card">
+                            <h3>✏️ Inline Edit</h3>
+                            <p>Klik langsung pada element untuk edit (text, image, dll)</p>
+                        </div>
+                        <div class="card">
+                            <h3>🎯 No Gap</h3>
+                            <p>Tidak ada perbedaan antara apa yang admin edit dengan apa yang user lihat</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: #FFC107; margin-bottom: 15px;">Proposed Solutions:</h3>
+                        <ul>
+                            <li><strong>Content Collection:</strong> Schedule meeting khusus untuk content gathering</li>
+                            <li><strong>Image Format:</strong> Establish guidelines (format, size, naming convention)</li>
+                            <li><strong>Development Approach:</strong> Iterative development dengan weekly reviews</li>
+                            <li><strong>Testing:</strong> User acceptance testing sebelum launch</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Timeline -->
+            <div class="slide">
+                <h2 class="slide-title">Timeline & Important Dates</h2>
+                <div class="slide-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">✅ Week 1-2 (Selesai)</div>
+                            <div class="timeline-content">
+                                <h4>Setup & Frontend Development</h4>
+                                <p>Laravel setup, landing page design, all sections implementation</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">🚧 Week 3 (Current - 30 Okt 2025)</div>
+                            <div class="timeline-content">
+                                <h4>Kick-Off Meeting & Content Gathering</h4>
+                                <p>Meeting hari ini, collect requirements, finalize content list</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">📅 Week 4 (4-8 Nov 2025)</div>
+                            <div class="timeline-content">
+                                <h4>Backend Development & Database</h4>
+                                <p>CRUD implementation, Virtual CMS development, admin features</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">📅 Week 5 (11-15 Nov 2025)</div>
+                            <div class="timeline-content">
+                                <h4>Content Integration & Testing</h4>
+                                <p>Integrate real content, testing, bug fixes, optimization</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">🎯 Week 6 (18-22 Nov 2025)</div>
+                            <div class="timeline-content">
+                                <h4>Launch and Training</h4>
+                                <p>Finishing Pelatihan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Next Steps -->
+            <div class="slide">
+                <h2 class="slide-title">Luaran Abdimas</h2>
+                <div class="slide-content">
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Artifacts</h3>
+                            <ul>
+                                <li>Website</li>
+                                <li>Modul</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Luaran Lainnya</h3>
+                            <ul>
+                                <li>Jurnal Pengabdian Masyarakat Jurnal Abdimas UNMER</li>
+                                <li>HKI</li>
+                                <li>Publikasi Media Massa</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <p><strong>📅 Next Meeting:</strong> Jumat, 8 November 2025 - Progress Review & Demo Session</p>
+                    </div>
+
+                    <div style="margin-top: 30px; text-align: center;">
+                        <h3 style="color: #FFC107; margin-bottom: 20px;">Komunikasi:</h3>
+                        <p>WhatsApp Group untuk daily updates</p>
+                        <p>Email untuk official documents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Q&A -->
+            <div class="slide">
+                <h2 class="slide-title">Questions & Discussion</h2>
+                <div class="slide-content" style="text-align: center; padding: 80px 0;">
+                    <div style="font-size: 120px; margin-bottom: 30px;">❓</div>
+                    <h3 style="color: #FFC107; font-size: 36px; margin-bottom: 30px;">Ada Pertanyaan?</h3>
+                    <p style="font-size: 20px; color: #aaa;">Silakan diskusikan concern, saran, atau pertanyaan apapun</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Thank You -->
+            <div class="slide cover">
+                <h1 class="slide-title">Terima Kasih! 🙏</h1>
+                <div style="margin: 40px 0;">
+                    <p style="font-size: 24px; color: #aaa; margin-bottom: 30px;">Mari kita wujudkan website yang luar biasa untuk</p>
+                    <h2 style="color: #FFC107; font-size: 48px;">Dikelolain Creative Agency</h2>
+                </div>
+                <div style="margin-top: 60px;">
+                    <p style="color: #888;">Contact:</p>
+                    <p style="color: #FFC107; margin-top: 10px;">📧 Email | 💬 WhatsApp</p>
+                </div>
+            </div>
+
+        </div>
+
+    
+        <!-- Tab 2: Rapat Berikutnya (Template) -->
+        <div id="rapat-2" class="tab-content">
+            <div class="slide cover">
+                <h1 class="slide-title">Rapat Berikutnya</h1>
+                <h2 class="slide-subtitle">Progress Review & Demo</h2>
+                <p style="font-size: 20px; margin: 20px 0;">Target: Website Sudah Jadi 90%</p>
+                <p style="color: #888; font-size: 18px;">Tanggal : To Be Decided</p>
+                <div style="margin-top: 30px;">
+                    <span style="color: #FFC107; font-size: 16px;">Agenda: Review perkembangan & demo fitur utama</span>
+                </div>
+            </div>  
+
+        </div>
+
+    </div>
+
+    <script>
+        // Simple tab switcher
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+
+            // update nav button active state (based on onclick attribute)
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const onclick = btn.getAttribute('onclick') || '';
+                if (onclick.indexOf("'" + id + "'") !== -1 || onclick.indexOf('"' + id + '"') !== -1) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // smooth scroll to top of presentation container
+            const container = document.querySelector('.presentation-container');
+            if (container) container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Optional: support left/right arrow to switch tabs
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+                const activeIndex = tabs.findIndex(t => t.classList.contains('active'));
+                if (activeIndex === -1) return;
+                let nextIndex = activeIndex + (e.key === 'ArrowRight' ? 1 : -1);
+                if (nextIndex < 0) nextIndex = tabs.length - 1;
+                if (nextIndex >= tabs.length) nextIndex = 0;
+                const onclick = tabs[nextIndex].getAttribute('onclick') || '';
+                const match = onclick.match(/['"](rapat-\d+)['"]/);
+                if (match) switchTab(match[1]);
+            }
+        });
+    </script>
+
+</body>
